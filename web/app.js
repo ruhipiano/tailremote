@@ -40,10 +40,14 @@ function measureViewerHz() {
   });
 }
 
+// iPad: default to direct touch unless a fine pointer (external mouse/trackpad) is present.
+const hasFinePointer = () => matchMedia('(any-pointer: fine)').matches;
+const defaultTouchMode = () => (hasFinePointer() ? 'mouse' : 'direct');
+
 const DEFAULTS = {
   dataSaver: false,
   audio: true,
-  touch: 'mouse',
+  touch: defaultTouchMode(),
   view: 'fit',
   hud: false,
   hdr: false,
